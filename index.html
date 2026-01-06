@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte de Produit - Évolution du Code</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .section-title {
+            font-size: 2em;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        /* ========== SECTION AVANT ========== */
+        .before-section {
+            background: #fff5f5;
+            border-left: 5px solid #e53e3e;
+        }
+
+        .before-section .section-title {
+            color: #e53e3e;
+            border-bottom-color: #e53e3e;
+        }
+
+        .pricing-before {
+            width: 300px;
+            margin: auto;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .title-before {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .price-before {
+            font-size: 18px;
+            color: green;
+        }
+
+        .features-before {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features-before li {
+            padding: 4px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn-before {
+            background: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            margin-top: 10px;
+        }
+
+        .btn-before:hover {
+            background: darkblue;
+        }
+
+        .issues-list {
+            background: #fee;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .issues-list h3 {
+            color: #e53e3e;
+            margin-bottom: 10px;
+        }
+
+        .issues-list ul {
+            margin-left: 20px;
+        }
+
+        .issues-list li {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        /* ========== SECTION APRÈS ========== */
+        .after-section {
+            background: #f0fff4;
+            border-left: 5px solid #38a169;
+        }
+
+        .after-section .section-title {
+            color: #38a169;
+            border-bottom-color: #38a169;
+        }
+
+        .product-card {
+            max-width: 400px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px 25px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+        }
+
+        .product-price {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 15px 0;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .product-price-period {
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.9);
+            display: block;
+            margin-top: 5px;
+        }
+
+        .product-body {
+            padding: 30px 25px;
+        }
+
+        .product-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .product-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            position: relative;
+            padding-left: 30px;
+            font-size: 16px;
+            color: #4a5568;
+        }
+
+        .product-features li:last-child {
+            border-bottom: none;
+        }
+
+        .product-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #38a169;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .product-button {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .product-button:hover {
+            background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(102, 126, 234, 0.6);
+        }
+
+        .product-button:active {
+            transform: translateY(0);
+        }
+
+        .improvements-list {
+            background: #e6fffa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .improvements-list h3 {
+            color: #38a169;
+            margin-bottom: 10px;
+        }
+
+        .improvements-list ul {
+            margin-left: 20px;
+        }
+
+        .improvements-list li {
+            margin: 8px 0;
+            color: #666;
+        }
+
+        /* ========== SECTION PROMPT IA ========== */
+        .prompt-section {
+            background: #ebf8ff;
+            border-left: 5px solid #3182ce;
+        }
+
+        .prompt-section .section-title {
+            color: #3182ce;
+            border-bottom-color: #3182ce;
+        }
+
+        .prompt-box {
+            background: #1a202c;
+            color: #e2e8f0;
+            padding: 25px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 20px;
+            border: 2px solid #4a5568;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+
+        .prompt-box code {
+            color: #68d391;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .product-card {
+                max-width: 100%;
+            }
+
+            .pricing-before {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 Évolution de la Carte de Produit</h1>
+
+        <!-- ========== SECTION AVANT ========== -->
+        <section class="section before-section">
+            <h2 class="section-title">📋 AVANT - Version Initiale</h2>
+            
+            <div class="pricing-before">
+                <h2 class="title-before">Forfait de base<h2>
+                <p class="price-before">9,99 $/mois</p>
+                
+                <ul class="features-before">
+                    <li>1 Go de stockage</li>
+                    <li>Assistance de base</li>
+                    <li>Toutes les fonctionnalités principales</li>
+                </ul>
+                
+                <button class="btn-before">Démarrer l'essai</button>
+            </div>
+
+            <div class="issues-list">
+                <h3>🔍 Problèmes identifiés :</h3>
+                <ul>
+                    <li><strong>Erreur HTML :</strong> Balise &lt;h2&gt; non fermée correctement (ligne 50)</li>
+                    <li><strong>Structure :</strong> Manque de balises sémantiques (article, section, etc.)</li>
+                    <li><strong>Accessibilité :</strong> Absence de balise meta charset et viewport</li>
+                    <li><strong>Design :</strong> Style basique, peu moderne et peu attrayant</li>
+                    <li><strong>UX :</strong> Pas d'effets visuels ou d'interactions améliorées</li>
+                    <li><strong>Responsive :</strong> Pas d'adaptation pour les petits écrans</li>
+                    <li><strong>Hiérarchie visuelle :</strong> Le prix et les caractéristiques ne sont pas assez mis en valeur</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== SECTION APRÈS ========== -->
+        <section class="section after-section">
+            <h2 class="section-title">✨ APRÈS - Version Améliorée</h2>
+            
+            <article class="product-card">
+                <header class="product-header">
+                    <h2 class="product-title">Forfait Premium</h2>
+                    <div class="product-price">
+                        9,99 €
+                        <span class="product-price-period">/ mois</span>
+                    </div>
+                </header>
+                
+                <div class="product-body">
+                    <ul class="product-features">
+                        <li>1 Go de stockage sécurisé</li>
+                        <li>Assistance prioritaire 24/7</li>
+                        <li>Toutes les fonctionnalités principales</li>
+                        <li>Synchronisation multi-appareils</li>
+                        <li>Sauvegarde automatique quotidienne</li>
+                    </ul>
+                    
+                    <button class="product-button" type="button" aria-label="Démarrer l'essai gratuit">
+                        Démarrer l'essai gratuit
+                    </button>
+                </div>
+            </article>
+
+            <div class="improvements-list">
+                <h3>✅ Améliorations apportées :</h3>
+                <ul>
+                    <li><strong>Structure HTML :</strong> Utilisation de balises sémantiques (article, header, section)</li>
+                    <li><strong>Correction des erreurs :</strong> Toutes les balises sont correctement fermées</li>
+                    <li><strong>Accessibilité :</strong> Ajout de meta charset, viewport et attributs ARIA</li>
+                    <li><strong>Design moderne :</strong> Dégradés, ombres, transitions fluides</li>
+                    <li><strong>Hiérarchie visuelle :</strong> Titre et prix mis en évidence dans un header coloré</li>
+                    <li><strong>Interactions :</strong> Effets hover sur la carte et le bouton</li>
+                    <li><strong>Caractéristiques :</strong> Icônes de validation (✓) pour améliorer la lisibilité</li>
+                    <li><strong>Responsive :</strong> Adaptation pour les petits écrans avec media queries</li>
+                    <li><strong>Typographie :</strong> Meilleure hiérarchie des tailles et espacements</li>
+                    <li><strong>Couleurs :</strong> Palette harmonieuse avec dégradés modernes</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ========== SECTION PROMPT IA ========== -->
+        <section class="section prompt-section">
+            <h2 class="section-title">🤖 PROMPT IA</h2>
+            
+            <div class="prompt-box">
+Analyser le code HTML de départ afin d'identifier les éléments à améliorer.
+
+Repenser la structure HTML en utilisant des balises plus claires et cohérentes.
+
+Créer une carte de produit complète contenant :
+- un titre de produit,
+- un prix clairement identifiable,
+- une liste de caractéristiques,
+- un bouton d'action.
+
+Ajouter un style CSS simple et harmonieux pour améliorer la lisibilité et l'apparence générale.
+
+Contraintes techniques imposées :
+- Tout le travail devait être réalisé dans un seul fichier HTML.
+- Le fichier devait présenter clairement trois parties distinctes : AVANT, APRÈS et PROMPT IA.
+- Seules les technologies HTML et CSS natifs étaient autorisés, sans utilisation de frameworks ou de bibliothèques externes.
+
+Résultat attendu :
+Obtenir un fichier HTML final, prêt à être déployé en ligne, montrant clairement l'évolution entre la version initiale (AVANT) et la version améliorée (APRÈS), ainsi que la prompt utilisée pour guider l'intelligence artificielle.
+            </div>
+        </section>
+    </div>
+</body>
+</html>
